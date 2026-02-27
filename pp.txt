@@ -1,0 +1,55 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct partsType {
+    int partNum;
+    string partName;
+    double price;
+    int qty;
+};
+
+partsType inventory[100];
+
+void inpdata(int n) {
+    for (int i = 0; i < n; i++) {
+        cout << "Enter part number: ";
+        cin >> inventory[i].partNum;
+
+        cout << "Enter part name: ";
+        cin >> inventory[i].partName;
+
+        cout << "Enter price: ";
+        cin >> inventory[i].price;
+
+        cout << "Enter quantity: ";
+        cin >> inventory[i].qty;
+
+        cout << "------------------\n";
+    }
+}
+
+void outdata(int n) {
+    cout << "\nInventory Data:\n";
+
+    for (int i = 0; i < n; i++) {
+        cout << "Part Number: " << inventory[i].partNum << endl;
+        cout << "Part Name: " << inventory[i].partName << endl;
+        cout << "Price: " << inventory[i].price << endl;
+        cout << "Quantity: " << inventory[i].qty << endl;
+        cout << "------------------\n";
+    }
+}
+
+int main() {
+    int n;
+
+    cout << "How many parts (max 100)? ";
+    cin >> n;
+
+    inpdata(n);
+    outdata(n);
+
+    return 0;
+}
